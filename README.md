@@ -65,24 +65,122 @@ Display all filtered images using a grid layout for comparison.
 
 ##  Developed By
 
-- **Name:** ____________________________  
-- **Register No:** ______________________  
+### Name:  Sasinthara S
+### Reg. No:  212223110045
 
+## Program
+
+```
+import cv2
+import matplotlib.pyplot as plt
+import numpy as np
+image1=cv2.imread("Qno. 1.jpg")
+image2=cv2.cvtColor(image1,cv2.COLOR_BGR2RGB)
+kernel=np.ones((11,11),np.float32)/169
+image3=cv2.filter2D(image2,-1,kernel)
+plt.figure(figsize=(9,9))
+plt.subplot(1,2,1)
+plt.imshow(image2)
+plt.title("Original Image")
+plt.axis("off")
+plt.subplot(1,3,2)
+plt.imshow(image3)
+plt.title("Average Filter Image")
+plt.axis("off")
+plt.show()
+
+kernel1=np.array([[1,2,1],[2,4,2],[1,2,1]])/16
+image2=cv2.cvtColor(image1,cv2.COLOR_BGR2RGB)
+image3=cv2.filter2D(image2,-1,kernel1)
+plt.subplot(1,2,1)
+plt.imshow(image2)
+plt.title("Original Image")
+plt.axis("off")
+plt.subplot(1,2,2)
+plt.imshow(image3)
+plt.title("Weighted Average Filter Image")
+plt.axis("off")
+plt.show()
+
+gaussian_blur=cv2.GaussianBlur(image2,(33,33),0,0)
+plt.subplot(1,2,1)
+plt.imshow(image2)
+plt.title("Original Image")
+plt.axis("off")
+plt.subplot(1,2,2)
+plt.imshow(gaussian_blur)
+plt.title("Gaussian Blur")
+plt.axis("off")
+plt.show()
+
+median=cv2.medianBlur(image2,13)
+plt.figure(figsize=(9,9))
+plt.subplot(1,2,1)
+plt.imshow(image2)
+plt.title("Original Image")
+plt.axis("off")
+plt.subplot(1,2,2)
+plt.imshow(median)
+plt.title("Median Blur")
+plt.axis("off")
+plt.show()
+
+kernel2=np.array([[-1,-1,-1],[2,-2,1],[2,1,-1]])
+image3=cv2.filter2D(image2,-1,kernel2)
+plt.subplot(1,2,1)
+plt.imshow(image2)
+plt.title("Original Image")
+plt.axis("off")
+plt.subplot(1,2,2)
+plt.imshow(image3)
+plt.title("Laplacian Kernel")
+plt.axis("off")
+plt.show()
+
+laplacian=cv2.Laplacian(image2,cv2.CV_64F)
+plt.subplot(1,2,1)
+plt.imshow(image2)
+plt.title("Original Image")
+plt.axis("off")
+plt.subplot(1,2,2)
+plt.imshow(laplacian)
+plt.title("Laplacian Operator")
+plt.axis("off")
+plt.show()
+Clipping input data to the valid range for imshow with RGB data ([0..1] for floats or [0..255] for integers). Got range [-440.0..339.0].
+
+```
 ---
 
 ##  Output
 
 ### Smoothing Filters
 
-- Averaging filter produces blurred image  
-- Weighted averaging provides smoother result with less distortion  
+- Averaging filter produces blurred image
+
+<img width="471" height="447" alt="download" src="https://github.com/user-attachments/assets/76827b7f-cbf8-488a-ae7f-96e580c409ee" />
+
+- Weighted averaging provides smoother result with less distortion
+
+<img width="533" height="330" alt="download" src="https://github.com/user-attachments/assets/8f2a610e-c8e6-4fff-bcbc-c284169c1084" />
+
 - Gaussian filter preserves edges better while reducing noise  
+
+<img width="516" height="330" alt="download" src="https://github.com/user-attachments/assets/0ddd9392-aefc-46d0-ba08-ed380a05be0e" />
+
 - Median filter removes salt-and-pepper noise effectively  
+
+<img width="717" height="447" alt="download" src="https://github.com/user-attachments/assets/f179847f-4b19-4cd6-8a30-77271b779437" />
 
 ###  Sharpening Filters
 
 - Laplacian kernel enhances edges and fine details  
+
+<img width="516" height="330" alt="download" src="https://github.com/user-attachments/assets/1f24f8ae-23ea-47bd-84b6-b9b127fb222b" />
+
 - Laplacian operator detects edges clearly in grayscale  
+
+<img width="516" height="330" alt="download" src="https://github.com/user-attachments/assets/df8e52ba-d393-4ff6-9382-e98ca70cce88" />
 
 ---
 
